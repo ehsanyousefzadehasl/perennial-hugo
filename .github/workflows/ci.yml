@@ -1,43 +1,69 @@
 # Checks every pull request before it can be merged into main.
 # Each job is independent, so you see exactly which check failed.
 
+# this is what is shown in the Actions tab and on the PR.
 name: CI
 
+
+# lists the triggers.
 on:
+  # runs it on every PR, including each new push to a PR's branch.
   pull_request:
+  # adds a manual "Run workflow" button.
   workflow_dispatch:
 
+# follows the least privilege principle. Checks only need to read the code, 
+# so even if a tool were compromised, it couldn't push or change anything. 
+# The deploy workflow needs more (pages: write), but this one doesn't.
 permissions:
   contents: read
 
+# jobs: holds the list of jobs. 
 jobs:
+  # build is the internal ID, and name is what you see on the PR.
   build:
     name: Build site and check links
+    # ubuntu-latest is the runner: a fresh Ubuntu VM, created for this job and deleted afterwards. Nothing carries over between runs.
     runs-on: ubuntu-latest
+    # env: sets a variable for every step, so the Hugo version is set in one place.
     env:
       HUGO_VERSION: 0.169.0
+    # steps: run in order. If one fails, the job stops and turns red.
     steps:
       - name: Install Hugo
+        # run: | runs shell commands (the | allows several lines).
+        # This downloads Hugo's Debian package and installs it with dpkg, the same idea as in your Dockerfile.
+        # ${{ runner.temp }} is GitHub's expression syntax: a temporary folder on the runner.
         run: |
           curl -fsSL -o "${{ runner.temp }}/hugo.deb" \
             "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
           sudo dpkg -i "${{ runner.temp }}/hugo.deb"
 
       - name: Check out the repository (with the Blowfish theme)
+        # uses: runs a ready-made action instead of shell commands.
+        # actions/checkout clones your repo onto the runner. The runner starts empty, so this is almost always the first real step.
         uses: actions/checkout@v7
+        # with: passes inputs to the action. submodules: recursive also fetches Blowfish.
         with:
           submodules: recursive
 
       # --panicOnWarning turns every Hugo warning (e.g. deprecations) into a failure
       - name: Build the site (strict)
+      # --panicOnWarning turns any Hugo warning into a failure.
+      # --baseURL "/" builds with plain root-relative links, which makes the next step simpler.
         run: hugo --gc --minify --panicOnWarning --baseURL "/"
 
       # Checks every internal link and image in the built site, offline
       - name: Check internal links
+      # lychee is a link checker. It reads every generated HTML file (public/**/*.html) and checks each link and image.
         uses: lycheeverse/lychee-action@v2.9.0
         with:
+          # --offline checks only internal links, that is files inside the site. External sites can be down 
+          # for reasons unrelated to your PR, and you don't want random failures.
           args: --offline --no-progress --root-dir "${{ github.workspace }}/public" "public/**/*.html"
+          # --root-dir tells lychee where / points, so a link like /2027/speakers/ is checked against the public/2027/speakers/ folder.
           fail: true
+          # fail: true turns the job red if any link is broken.
 
   yaml:
     name: Lint YAML data files
@@ -47,10 +73,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      # yamllint checks YAML syntax and indentation
       - name: Install yamllint
         run: pip install yamllint
       # "relaxed" checks syntax and indentation without being picky about style
-      - name: Lint data/ and config/
+      - name: Lint data/
         run: yamllint -d relaxed data/
 
   docker:
@@ -60,6 +87,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
+      # hadolint is the Dockerfile linter
       - name: Lint the Dockerfile
         uses: hadolint/hadolint-action@v3.5.0
         with:
@@ -68,3 +96,44 @@ jobs:
           failure-threshold: error
       - name: Build the image (not published)
         run: docker build -t workshop-site:ci .
+
+
+
+
+#       PR opened / updated
+#  ├── build  ── install Hugo → checkout → strict build → link check
+#  ├── yaml   ── checkout → Python → yamllint
+#  └── docker ── checkout → hadolint → docker build
+#       (all three in parallel, each on a fresh VM)
+
+
+
+# (1) What workflow_dispatch is for
+
+# It adds a manual "Run workflow" button. You'll find it in the Actions tab: click the workflow name (for example "CI") in the left column, and the button appears on the right, where you choose which branch to run it on. It's useful when you want a run without making a new commit:
+
+# re-checking after something outside the code changed. You did exactly this for the Pages deploy after renaming the repo.
+# testing a branch that has no PR yet
+# testing the workflow itself while you're editing it
+
+# It can also ask for inputs, for example "which Hugo version?", which shows up as a small form next to the button.
+
+
+
+
+# (2) What "checkout" means
+
+# Each job runs on a brand-new, empty virtual machine. Your code isn't on it. actions/checkout clones your repository onto that machine, at the exact commit being tested. For a pull request, that's the result of merging your branch into main, so CI tests what main would look like after the merge.
+
+# You saw it three times because there are three jobs on three separate machines, and each one needs its own copy of the code. It's like running git clone on three different laptops.
+
+
+
+# (3) Why Python for YAML but not for Docker
+
+# It depends on what each tool needs and what the machine already has:
+
+# yamllint is a Python program, installed with pip. Ubuntu runners already have a Python, but setup-python pins a known version, so the check behaves the same every time.
+# Docker comes pre-installed on GitHub's Ubuntu runners, so docker build just works.
+# hadolint is packaged as an action that runs in its own container, so uses: hadolint/hadolint-action brings everything it needs.
+# Hugo isn't pre-installed, which is why the build job downloads it first.
