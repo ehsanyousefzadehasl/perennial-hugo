@@ -12,7 +12,7 @@ Perennial is a website template for events that come back every year, such as **
 
 Everything you change lives in a few YAML files: no HTML needed. Push to GitHub and the site publishes itself on GitHub Pages.
 
-![Homepage of the demo site](docs/images/home.png)
+![Homepage of the demo site](docs/images/homepage.png)
 
 ## Features
 
