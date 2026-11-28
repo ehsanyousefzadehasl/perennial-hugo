@@ -1,10 +1,16 @@
 # Perennial
 
+[![Use this template](https://img.shields.io/badge/Use%20this%20template-5f8250?style=for-the-badge&logo=github)](https://github.com/new?template_owner=ehsanyousefzadehasl&template_name=perennial-hugo)
+[![Live demo](https://img.shields.io/badge/Live%20demo-open-5f8250?style=for-the-badge)](https://ehsanyousefzadehasl.github.io/perennial-hugo/)
+
+[![CI](https://github.com/ehsanyousefzadehasl/perennial-hugo/actions/workflows/ci.yml/badge.svg)](https://github.com/ehsanyousefzadehasl/perennial-hugo/actions/workflows/ci.yml)
+[![Deploy](https://github.com/ehsanyousefzadehasl/perennial-hugo/actions/workflows/pages.yml/badge.svg)](https://github.com/ehsanyousefzadehasl/perennial-hugo/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/github/license/ehsanyousefzadehasl/perennial-hugo)](LICENSE)
+[![Hugo](https://img.shields.io/badge/Hugo-0.169%2B-ff4088?logo=hugo&logoColor=white)](https://gohugo.io)
+
 Perennial is a website template for events that come back every year, such as **workshops, seminars and recurring events**, built with [Hugo](https://gohugo.io) and the [Blowfish](https://blowfish.page) theme.
 
 Everything you change lives in a few YAML files: no HTML needed. Push to GitHub and the site publishes itself on GitHub Pages.
-
-**[Live demo →](https://ehsanyousefzadehasl.github.io/perennial-hugo/)**
 
 ![Homepage of the demo site](docs/images/home.png)
 
@@ -12,7 +18,7 @@ Everything you change lives in a few YAML files: no HTML needed. Push to GitHub 
 
 - **Warm, friendly design** with a **colour palette you choose** in one line (`sage`, `terracotta` or `berry`, or your own colour)
 - **Homepage from YAML:** name, tagline, description, a photo collage and any number of sections (text and/or cards)
-- **Editions:** one page per year, plus an archive of all current, upcoming and past editions
+- **Editions and archive:** one page per year; past editions stay online with all their speakers, program, resources and photos
 - **Page switches:** turn Speakers, Program, Participation, Organizers, Resources and Gallery on or off in one list
 - **Program timeline**, speaker and organizer cards, and info cards for registration, venue and contact
 - **Photo gallery:** drop photos into a folder; thumbnails are generated automatically
@@ -35,10 +41,12 @@ Everything you change lives in a few YAML files: no HTML needed. Push to GitHub 
 
 | What | File |
 |---|---|
-| Workshop name | `config/_default/languages.en.toml` → `title` |
+| Event name | `config/_default/languages.en.toml` → `title` |
 | Homepage text and sections | `data/site.yaml` |
+| General facts on the homepage ("Every December", city) | `data/site.yaml` → `facts:` |
+| Homepage button text (optional) | `data/site.yaml` → `button:` |
 | Colours | `data/site.yaml` → `palette:` (and optional `accent:`) |
-| Which pages each edition has | `data/site.yaml` → `pages:` (set `show: false` to hide one) |
+| Which pages the current edition shows | `data/site.yaml` → `pages:` (set `show: false` to hide one) |
 | Years, locations, dates | `data/editions.yaml` |
 | Speakers | `data/speakers/<year>.yaml` |
 | Program | `data/program/<year>.yaml` |
@@ -47,6 +55,7 @@ Everything you change lives in a few YAML files: no HTML needed. Push to GitHub 
 | Slides, recordings, links | `data/resources/<year>.yaml` |
 | Gallery photos | put images in `content/<year>/gallery/` |
 | Edition banner (optional) | `static/images/editions/<year>.jpg` |
+| Browser tab icon | replace the files in `static/` (see below) |
 
 Each YAML file starts with comments that explain its fields.
 
@@ -65,6 +74,20 @@ sections:
 ```
 
 Delete a section to remove it from the homepage.
+
+### Homepage banner
+
+The banner introduces the event as a whole, so its facts describe every year, not one edition:
+
+```yaml
+facts:
+  - icon: "🗓️"
+    text: "Every December"
+  - icon: "📍"
+    text: "Example City"
+```
+
+Delete a line to hide that fact. The single button leads to the current edition and reads **"Join us in 2027 →"** while it is upcoming, or **"Relive 2027 →"** once it is marked `status: past`. Set `button:` to use your own text.
 
 ### Colours
 
@@ -87,13 +110,17 @@ Speakers and organizers without an image show their initial instead.
 
 The homepage collage shows the first three photos of the current edition's gallery (`content/<year>/gallery/`), or the edition banner if there are none yet.
 
+### Browser tab icon
+
+Replace these files in `static/` with your own icon, keeping the same names and sizes: `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180×180), `android-chrome-192x192.png` and `android-chrome-512x512.png`. A generator such as [RealFaviconGenerator](https://realfavicongenerator.net) creates all sizes from one image.
+
 ## Adding next year's edition
 
 1. In `data/editions.yaml`, add the new year, set `current` to it, and mark the previous edition `status: past`.
 2. Copy `content/<last-year>/` to `content/<new-year>/` and update the titles.
 3. Copy the data files, for example `data/program/<last-year>.yaml` → `data/program/<new-year>.yaml`, and edit them.
 
-Previous editions stay online and appear under **All Editions**.
+Previous editions stay online and appear under **All Editions**. They keep every page they have: `show: false` in `data/site.yaml` only hides a page for the current edition, never for past ones.
 
 ## Run locally
 
