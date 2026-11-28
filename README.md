@@ -168,3 +168,14 @@ Dockerfile           container image (Hugo build + nginx)
 - Built with [Hugo](https://gohugo.io) and the [Blowfish](https://github.com/nunocoracao/blowfish) theme (MIT).
 - Placeholder images are original and free to reuse.
 - This template is released under the [MIT License](LICENSE).
+
+
+## Made with Perennial
+
+Sites built with this template:
+
+| Event | Description |
+|---|---|
+| *Your event could be the first one here!* | |
+
+Built a site with Perennial? [Add it to this list](https://github.com/ehsanyousefzadehasl/perennial-hugo/issues/new?template=add-my-site.yml).

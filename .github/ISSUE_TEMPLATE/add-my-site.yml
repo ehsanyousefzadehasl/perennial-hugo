@@ -1,0 +1,48 @@
+name: "🌱 Add my site to the showcase"
+description: "Built a site with Perennial? Tell us, and we'll list it in the README."
+title: "Showcase: "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for using Perennial! Fill in the details below and we will add
+        your site to the **Made with Perennial** list in the README.
+
+  - type: input
+    id: name
+    attributes:
+      label: Event name
+      placeholder: "DSAR Day"
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Website URL
+      placeholder: "https://example.github.io/my-event/"
+    validations:
+      required: true
+
+  - type: input
+    id: description
+    attributes:
+      label: One-line description
+      placeholder: "Annual section day of ... at ..."
+    validations:
+      required: true
+
+  - type: input
+    id: repo
+    attributes:
+      label: Repository (optional)
+      placeholder: "https://github.com/you/my-event"
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: "I am allowed to share this site, and it may be listed publicly in the Perennial README."
+          required: true
