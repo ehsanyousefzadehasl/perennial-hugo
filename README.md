@@ -60,6 +60,8 @@ Everything you change lives in a few YAML files: no HTML needed. Push to GitHub 
 
 Each YAML file starts with comments that explain its fields.
 
+Prefer to let an AI assistant fill it in? See [Filling in Perennial with an AI assistant](docs/ai-prompt.md).
+
 ### Homepage sections
 
 Sections in `data/site.yaml` appear in the order you list them. Each one can have a heading, text (Markdown allowed) and cards:
