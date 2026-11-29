@@ -1,0 +1,24 @@
+# Release Please reads the conventional commits on main and keeps a
+# "release PR" open with the next version number and a CHANGELOG.
+# Merging that PR creates the git tag and the GitHub Release.
+
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write        # create tags, releases and the CHANGELOG commit
+  pull-requests: write   # open and update the release PR
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          # A personal access token lets the release PR trigger CI
+          # (PRs opened with the default token do not start other workflows).
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
