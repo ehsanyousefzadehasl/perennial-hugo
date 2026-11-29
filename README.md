@@ -6,6 +6,7 @@
 [![CI](https://github.com/ehsanyousefzadehasl/perennial-hugo/actions/workflows/ci.yml/badge.svg)](https://github.com/ehsanyousefzadehasl/perennial-hugo/actions/workflows/ci.yml)
 [![Deploy](https://github.com/ehsanyousefzadehasl/perennial-hugo/actions/workflows/pages.yml/badge.svg)](https://github.com/ehsanyousefzadehasl/perennial-hugo/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/github/license/ehsanyousefzadehasl/perennial-hugo)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/ehsanyousefzadehasl/perennial-hugo?color=5f8250)](https://github.com/ehsanyousefzadehasl/perennial-hugo/releases)
 [![Hugo](https://img.shields.io/badge/Hugo-0.169%2B-ff4088?logo=hugo&logoColor=white)](https://gohugo.io)
 
 Perennial is a website template for events that come back every year, such as **workshops, seminars and recurring events**, built with [Hugo](https://gohugo.io) and the [Blowfish](https://blowfish.page) theme.
