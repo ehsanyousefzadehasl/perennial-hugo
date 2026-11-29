@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/ehsanyousefzadehasl/perennial-hugo/compare/perennial-v1.0.0...perennial-v1.1.0) (2026-11-29)
+
+
+### Features
+
+* **home:** build hero collage from all editions with random photos p… ([#35](https://github.com/ehsanyousefzadehasl/perennial-hugo/issues/35)) ([aca170c](https://github.com/ehsanyousefzadehasl/perennial-hugo/commit/aca170ce21378a6d04498e0860614d7e0a410625))
+
+
+### Documentation
+
+* add note on how Perennial was built ([#32](https://github.com/ehsanyousefzadehasl/perennial-hugo/issues/32)) ([33a7553](https://github.com/ehsanyousefzadehasl/perennial-hugo/commit/33a755327da8f66fea7e732c8e2624f63eb2879b))
+
 ## 1.0.0 (2026-11-29)
 
 
