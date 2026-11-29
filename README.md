@@ -164,6 +164,10 @@ themes/blowfish/     the theme (git submodule; do not edit)
 Dockerfile           container image (Hugo build + nginx)
 ```
 
+## How this was built
+
+Perennial was developed with the help of [Claude](https://claude.ai) (Anthropic) as a coding and learning assistant. Design decisions, review and testing were done by me, and every change went through pull requests and CI.
+
 ## Credits and license
 
 - Built with [Hugo](https://gohugo.io) and the [Blowfish](https://github.com/nunocoracao/blowfish) theme (MIT).
