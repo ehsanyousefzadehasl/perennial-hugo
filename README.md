@@ -60,8 +60,6 @@ Everything you change lives in a few YAML files: no HTML needed. Push to GitHub 
 
 Each YAML file starts with comments that explain its fields.
 
-Prefer to let an AI assistant fill it in? See [Filling in Perennial with an AI assistant](docs/ai-prompt.md).
-
 ### Homepage sections
 
 Sections in `data/site.yaml` appear in the order you list them. Each one can have a heading, text (Markdown allowed) and cards:
@@ -111,7 +109,7 @@ image: "images/speakers/2027/jane.jpg"   # works locally and on GitHub Pages
 
 Speakers and organizers without an image show their initial instead.
 
-The homepage collage shows the first three photos of the current edition's gallery (`content/<year>/gallery/`), or the edition banner if there are none yet.
+The homepage collage shows up to three photos from the galleries of **all** editions (`content/<year>/gallery/`): the front photo comes from the newest year that has photos, the others from older years, and each visit picks different photos at random. With no photos yet, it shows the current edition's banner, or no collage at all.
 
 ### Browser tab icon
 
@@ -165,10 +163,6 @@ themes/blowfish/     the theme (git submodule; do not edit)
 .github/workflows/   automatic publishing to GitHub Pages
 Dockerfile           container image (Hugo build + nginx)
 ```
-
-## How this was built
-
-Perennial was developed with the help of [Claude](https://claude.ai) (Anthropic) as a coding and learning assistant. Design decisions, review and testing were done by me, and every change went through pull requests and CI.
 
 ## Credits and license
 
