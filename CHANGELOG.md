@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/ehsanyousefzadehasl/perennial-hugo/compare/perennial-v1.1.0...perennial-v1.1.1) (2026-11-30)
+
+
+### Documentation
+
+* restore AI notes removed by mistake in collage change ([#36](https://github.com/ehsanyousefzadehasl/perennial-hugo/issues/36)) ([a5295ca](https://github.com/ehsanyousefzadehasl/perennial-hugo/commit/a5295ca89f32082daedbce90f5a6a4e0057e882e))
+
 ## [1.1.0](https://github.com/ehsanyousefzadehasl/perennial-hugo/compare/perennial-v1.0.0...perennial-v1.1.0) (2026-11-29)
 
 
