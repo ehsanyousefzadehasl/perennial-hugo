@@ -60,6 +60,8 @@ Everything you change lives in a few YAML files: no HTML needed. Push to GitHub 
 
 Each YAML file starts with comments that explain its fields.
 
+Prefer to let an AI assistant fill it in? See [Filling in Perennial with an AI assistant](docs/ai-prompt.md).
+
 ### Homepage sections
 
 Sections in `data/site.yaml` appear in the order you list them. Each one can have a heading, text (Markdown allowed) and cards:
@@ -163,6 +165,10 @@ themes/blowfish/     the theme (git submodule; do not edit)
 .github/workflows/   automatic publishing to GitHub Pages
 Dockerfile           container image (Hugo build + nginx)
 ```
+
+## How this was built
+
+Perennial was developed with the help of [Claude](https://claude.ai) (Anthropic) as a coding and learning assistant. Design decisions, review and testing were done by me, and every change went through pull requests and CI.
 
 ## Credits and license
 
