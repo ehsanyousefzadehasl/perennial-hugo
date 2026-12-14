@@ -26,6 +26,7 @@ people such as "Alex Example" and "Sam Sample", the place "Example City",
 a demo current edition **2027** and a demo past edition **2026**.
 
 - If this demo content is still present, this is a **first-time setup** (below).
+  Users can also do this step with **Actions → Set up my site**; after that, the demo is gone.
 - Otherwise the site already holds real content: **update** it, and treat every edition as real.
 
 If you do not know the year of the user's edition, or whether earlier editions should

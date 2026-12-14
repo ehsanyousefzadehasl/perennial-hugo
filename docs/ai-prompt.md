@@ -1,5 +1,8 @@
 # Filling in Perennial with an AI assistant
 
+**Tip:** run **Actions → Set up my site** first. It removes the demo content for you,
+so the assistant only has to fill in your information, with nothing to delete or rename.
+
 ## With a chat assistant (one round trip)
 
 1. On GitHub, click **Code → Download ZIP**.

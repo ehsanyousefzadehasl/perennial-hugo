@@ -33,9 +33,12 @@ Everything you change lives in a few YAML files: no HTML needed. Push to GitHub 
 
 1. Click **Use this template → Create a new repository** at the top of this page.
 2. In your new repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Edit the files described below. You can do this directly on GitHub.
-4. Commit to `main`. After a minute or two, your site is live at
-   `https://<your-username>.github.io/<your-repository>/`.
+3. Open **Actions → Set up my site → Run workflow**, and enter your event name, year, city and colour palette.
+   It removes the demo content, applies your settings and publishes the site.
+   (If it cannot push, allow it under **Settings → Actions → General → Workflow permissions → Read and write**.)
+4. Fill in your content as described below, directly on GitHub or
+   [with an AI assistant](docs/ai-prompt.md).
+5. Your site is live at `https://<your-username>.github.io/<your-repository>/`.
    Progress is shown in the **Actions** tab.
 
 ## What to edit

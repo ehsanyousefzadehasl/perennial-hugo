@@ -15,6 +15,8 @@ permissions:
 
 jobs:
   release-please:
+    # Releases belong to the Perennial project itself, not to sites made from it
+    if: github.repository == 'ehsanyousefzadehasl/perennial-hugo'
     runs-on: ubuntu-latest
     steps:
       - uses: googleapis/release-please-action@v5
