@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/ehsanyousefzadehasl/perennial-hugo/compare/perennial-v1.1.0...perennial-v1.2.0) (2026-12-14)
+
+
+### Features
+
+* **setup:** add one-click Set up my site workflow ([#40](https://github.com/ehsanyousefzadehasl/perennial-hugo/issues/40)) ([4f0f2c1](https://github.com/ehsanyousefzadehasl/perennial-hugo/commit/4f0f2c10c49cfca7fd7ad5b4b7c02fb90375e96a))
+
 ## [1.1.0](https://github.com/ehsanyousefzadehasl/perennial-hugo/compare/perennial-v1.0.0...perennial-v1.1.0) (2026-11-29)
 
 
