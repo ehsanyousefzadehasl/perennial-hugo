@@ -13,13 +13,16 @@
 {{/* Icon per session type (type: in the YAML) */}}
 {{ $kinds := dict "talk" "🎤" "research" "📊" "workshop" "💬" "break" "☕" }}
 
-{{ with $program }}
-  {{ if eq .status "tentative" }}
+{{ $sessions := slice }}
+{{ with $program }}{{ $sessions = .sessions }}{{ end }}
+
+{{ with $sessions }}
+  {{ if eq $program.status "tentative" }}
     <p class="w-note">Tentative program: times and sessions may change.</p>
   {{ end }}
 
   <div class="w-timeline w-wide" style="max-width: 860px">
-    {{ range .sessions }}
+    {{ range . }}
       <div class="w-slot {{ .type }}">
         <div class="w-slot-time">{{ .time }}</div>
         <div class="w-slot-rail" aria-hidden="true"></div>
@@ -32,5 +35,5 @@
     {{ end }}
   </div>
 {{ else }}
-  <p>The program will be announced soon.</p>
+  <p class="w-note">The program will be announced soon.</p>
 {{ end }}

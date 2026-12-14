@@ -1,0 +1,72 @@
+# One-click first-time setup for a site created from the Perennial template.
+# Actions tab → "Set up my site" → Run workflow.
+# It removes the demo content, sets your event name, year, city and colours,
+# commits the result to main and redeploys the site. It refuses to run twice.
+
+name: Set up my site
+
+on:
+  workflow_dispatch:
+    inputs:
+      event_name:
+        description: "Event name (for example: DSAR Day)"
+        required: true
+        type: string
+      year:
+        description: "Year of your first edition (for example: 2026)"
+        required: true
+        type: string
+      city:
+        description: "City (optional, shown on the homepage)"
+        required: false
+        type: string
+      palette:
+        description: "Colour palette"
+        required: true
+        type: choice
+        options: [sage, terracotta, berry]
+        default: sage
+
+permissions:
+  contents: write   # commit the set-up files to main
+  actions: write    # start the deploy workflow afterwards
+
+jobs:
+  setup:
+    # Never run in the Perennial template repository itself
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      # Inputs are passed as environment variables, never pasted into the script,
+      # so text typed into the form cannot run as code.
+      - name: Remove the demo and apply your settings
+        env:
+          EVENT_NAME: ${{ inputs.event_name }}
+          YEAR: ${{ inputs.year }}
+          CITY: ${{ inputs.city }}
+          PALETTE: ${{ inputs.palette }}
+        run: python3 scripts/setup_site.py
+
+      - name: Commit to main
+        env:
+          EVENT_NAME: ${{ inputs.event_name }}
+          YEAR: ${{ inputs.year }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: set up site for ${EVENT_NAME} ${YEAR}"
+          git push
+
+      # Pushes made by this workflow do not start other workflows,
+      # so the deploy is started explicitly.
+      - name: Redeploy the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
